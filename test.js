@@ -69,3 +69,9 @@ test("selected cells meet normal-text contrast requirements", () => {
   const luminance = channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
   assert.ok(1.05 / (luminance + 0.05) >= 4.5);
 });
+
+test("page header uses an opaque theme surface", () => {
+  const css = fs.readFileSync("./styles.css", "utf8");
+  const header = css.match(/\.page-header\s*\{([^}]*)\}/s)[1];
+  assert.match(header, /background:\s*var\(--surface\)/);
+});

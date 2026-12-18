@@ -53,6 +53,9 @@ body {
   justify-content: space-between;
   gap: 16px;
   margin-bottom: clamp(12px, 3vw, 24px);
+  padding: clamp(10px, 2vw, 16px);
+  border-radius: clamp(6px, 1.2vw, 12px);
+  background: var(--surface);
 }
 
 h1 {
