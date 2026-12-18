@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>My Buzz Word Bingo</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <h1>My Buzz Word Bingo</h1>
+        <div class="share-links" aria-label="Share My Buzz Word Bingo">
+          <a id="x-share" class="share-button" href="#" target="_blank" rel="noopener noreferrer"
+             aria-label="Share on X" title="Share on X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.5L6.3 22H3.1l7.3-8.4L2.8 2h6.4l4.5 5.9L18.9 2Zm-1.1 18h1.7L8.2 3.9H6.4L17.8 20Z"/></svg>
+          </a>
+          <button id="instagram-share" class="share-button" type="button"
+                  aria-label="Prepare a post for Instagram" title="Prepare a post for Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm8.95 1.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="card-section" aria-label="Bingo card">
+        <div id="bingo-grid" class="bingo-grid" role="grid"></div>
+      </section>
+    </main>
+
+    <div id="bingo-overlay" class="bingo-overlay" role="dialog" aria-modal="true"
+         aria-label="Bingo" aria-hidden="true">
+      <button id="bingo-dismiss" type="button" aria-label="Dismiss Bingo announcement">BINGO</button>
+    </div>
+
+    <script src="./words.js"></script>
+    <script src="./card.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -36,6 +36,12 @@ This repository currently contains a plan, not a playable application.
    toggling, dismissal, the 10-second transition and subsequent wins work.
    Also check keyboard and mobile use and the deployed GitHub Pages URL.
 
+The versioned player data in `words.js` contains 500 unique, locally loaded
+terms. Selection references: [GitHub Copilot](https://github.com/features/copilot),
+[Copilot Fusion documentation](https://docs.github.com/en/copilot/concepts/models/copilot-fusion),
+[GitHub Copilot documentation](https://docs.github.com/en/copilot), and
+[GitHub Changelog](https://github.blog/changelog/) (reviewed 2026-12-18).
+
 ### Future phases
 
 - **Editable list:** let players paste and edit up to 500 terms, validate and
