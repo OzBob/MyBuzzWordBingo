@@ -61,3 +61,18 @@ Run the focused card and word-list tests with:
 ```sh
 node --test test.js
 ```
+
+## Word-list provenance
+
+The versioned 500-term vocabulary in `words.js` was curated for technical
+teams using terminology from the following public references, reviewed on
+2026-12-18:
+
+- [GitHub Copilot](https://github.com/features/copilot)
+- [Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)
+- [GitHub Copilot documentation](https://docs.github.com/en/copilot)
+- [GitHub Changelog](https://github.blog/changelog/)
+
+The list was normalized case-insensitively and deduplicated. Broader software
+engineering, delivery, security, and collaboration terms supplement the
+source material so Phase 1 contains exactly 500 distinct playable entries.

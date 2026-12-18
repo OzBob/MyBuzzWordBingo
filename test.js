@@ -50,3 +50,22 @@ test("incomplete and overfilled states do not falsely win", () => {
   const all = Array(25).fill(true);
   assert.equal(card.completedLines(all).length, 12);
 });
+
+test("bingo cells retain native toggle-button semantics", () => {
+  const html = fs.readFileSync("./index.html", "utf8");
+  const app = fs.readFileSync("./app.js", "utf8");
+  assert.doesNotMatch(html, /role="grid"/);
+  assert.doesNotMatch(app, /role", "gridcell"/);
+  assert.match(app, /aria-pressed", String\(state\[index\]\)/);
+});
+
+test("selected cells meet normal-text contrast requirements", () => {
+  const css = fs.readFileSync("./styles.css", "utf8");
+  const green = css.match(/--color-6:\s*#([0-9a-f]{6})/i)[1];
+  const channels = green.match(/../g).map((value) => {
+    const channel = parseInt(value, 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  assert.ok(1.05 / (luminance + 0.05) >= 4.5);
+});
