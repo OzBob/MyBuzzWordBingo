@@ -49,6 +49,7 @@ body {
 
 .page-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -88,11 +89,60 @@ h1 {
 }
 
 .share-button:focus-visible,
+.generate-button:focus-visible,
+textarea:focus-visible,
 .bingo-cell:focus-visible,
 .bingo-overlay button:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
+
+.share-note,
+.status-message:not(:empty),
+.word-editor {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.word-editor {
+  margin-top: 24px;
+}
+
+.word-editor h2 { margin-top: 0; }
+.word-editor label { font-weight: 700; }
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.generate-button {
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--selected);
+  color: var(--selected-text);
+  font: 700 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.generate-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error-message { font-weight: 700; }
+.error-message:empty,
+.status-message:empty { display: none; }
 
 .bingo-grid {
   display: grid;
