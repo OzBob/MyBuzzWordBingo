@@ -18,6 +18,14 @@
     return unique;
   }
 
+  function parseWordList(text) {
+    const words = normalizeWords(text.split(/\r?\n/));
+    if (words.length < 25 || words.length > 500) {
+      throw new RangeError("Enter between 25 and 500 distinct words or phrases, one per line.");
+    }
+    return words;
+  }
+
   function sampleWords(words, count, random = Math.random) {
     const pool = normalizeWords(words).slice();
     if (pool.length < count) throw new RangeError("Not enough distinct entries");
@@ -48,5 +56,5 @@
     return lines.filter((line) => line.every((index) => Boolean(state[index])));
   }
 
-  return { normalizeWords, sampleWords, completedLines };
+  return { normalizeWords, parseWordList, sampleWords, completedLines };
 });

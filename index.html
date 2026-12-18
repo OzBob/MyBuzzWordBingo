@@ -12,19 +12,48 @@
       <header class="page-header">
         <h1>My Buzz Word Bingo</h1>
         <div class="share-links" aria-label="Share My Buzz Word Bingo">
+          <a id="email-share" class="share-button" href="mailto:"
+             aria-label="Share by email" title="Share by email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2V4Zm2 2v.5l8 6 8-6V6H4Zm16 12V9l-8 6-8-6v9h16Z"/></svg>
+          </a>
+          <a id="facebook-share" class="share-button" href="#" target="_blank" rel="noopener noreferrer"
+             aria-label="Share on Facebook" title="Share on Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-9h3l.5-4H14V7c0-1 .3-2 2-2h2V1.5A25 25 0 0 0 15 1c-3 0-5 2-5 5v3H7v4h3v9h4Z"/></svg>
+          </a>
           <a id="x-share" class="share-button" href="#" target="_blank" rel="noopener noreferrer"
              aria-label="Share on X" title="Share on X">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.5L6.3 22H3.1l7.3-8.4L2.8 2h6.4l4.5 5.9L18.9 2Zm-1.1 18h1.7L8.2 3.9H6.4L17.8 20Z"/></svg>
           </a>
-          <button id="instagram-share" class="share-button" type="button"
+          <a id="instagram-share" class="share-button" href="https://www.instagram.com/"
+                  target="_blank" rel="noopener noreferrer"
                   aria-label="Prepare a post for Instagram" title="Prepare a post for Instagram">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm8.95 1.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
-          </button>
+          </a>
         </div>
       </header>
+      <p class="share-note">Share the default 500-term bingo page, not your edited list.
+        Instagram opens separately; paste the copied post text there.</p>
+      <p id="share-status" class="status-message" role="status"></p>
 
       <section class="card-section" aria-label="Bingo card">
         <div id="bingo-grid" class="bingo-grid"></div>
+      </section>
+
+      <section class="word-editor" aria-labelledby="word-heading">
+        <h2 id="word-heading">Your bingo words</h2>
+        <form id="word-form">
+          <label for="word-list">Word list</label>
+          <p id="word-help">Start with the 500 default entries, or edit and paste your own.
+            Use one word or phrase per line, with 25 to 500 distinct entries.
+            Blank lines and duplicates are ignored. Generate is disabled until
+            there are at least 25 distinct entries. Edits stay only in this page
+            and are lost on reload.</p>
+          <textarea id="word-list" name="words" rows="12" spellcheck="false"
+                    aria-describedby="word-help word-error"></textarea>
+          <p id="word-error" class="error-message" role="alert"></p>
+          <button id="generate-button" class="generate-button" type="submit">Generate</button>
+          <p id="word-status" class="status-message" role="status"></p>
+        </form>
       </section>
     </main>
 

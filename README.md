@@ -8,9 +8,21 @@ Completing a row, column, or diagonal announces **BINGO** with a flashing
 overlay that can be dismissed. The page follows the device's light or dark
 theme and supports keyboard interaction and reduced-motion preferences.
 
-The X share control prepares a post with a link to the game. The Instagram
-control copies the same post text and opens Instagram so it can be pasted into
-a post. The game itself needs no account, server, or external data source.
+The textarea below the card starts with all 500 default entries. Edit or
+paste one word or phrase per line, then select **Generate** to draw a fresh
+card and clear all marks. Lists must contain 25 to 500 distinct entries after
+whitespace normalization and case-insensitive deduplication. Invalid lists
+leave the current card unchanged. Generate is disabled while fewer than 25
+distinct entries are present. Edits and game state are not stored and
+are lost on reload.
+
+Email, Facebook, and X share controls prepare a message or share dialog.
+Instagram copies the post text and opens Instagram for manual pasting and
+posting; it does not support a prefilled web post composer. If clipboard
+access is unavailable, a prompt lets you copy the text manually. Every share
+uses the clean GitHub Pages URL and the default 500-term base, never your
+edited list, marked squares, or current card. The game itself needs no
+account, server, or external data source.
 
 ## View the website
 
@@ -30,29 +42,20 @@ the Pages deployment completes.
   diagonals with a dismissible BINGO overlay.
 - Adapt to system light/dark mode, small screens, keyboard use, and reduced
   motion.
-- Provide X and Instagram sharing controls.
+- Provide email, Facebook, X, and Instagram sharing controls.
 - Deploy the static site to GitHub Pages.
 
-### Phase 2: Editable word list — planned
+### Phase 2: Editable word list — implemented
 
 - Let players paste, edit, and validate up to 500 terms.
 - Normalize and deduplicate entries, and require at least 25 distinct terms
   before generating a card.
 - Use the player's edited list to create a fresh random card.
 
-### Phase 3: Website and role-based terms — planned
-
-- Accept a website and a role or presenter topic as inputs.
-- Identify a relevant knowledge domain and derive a bingo vocabulary for it.
-- Assess consent, site access restrictions, privacy, CORS, and any backend or
-  service needed before implementation.
-
-### Phase 4: Shareable cards — planned
-
-- Create a QR code and URL that share the selected word list.
-- Let each recipient generate their own fresh random card from the shared list.
-- Evaluate URL and QR-code size limits and a privacy-conscious storage option
-  if a list cannot fit in the URL.
+Remaining features are outlined in [future-plan.md](future-plan.md): Phase A
+adds website/role-based vocabulary generation with no storage; Phase B adds
+opt-in sharing with temporary storage. Each phase needs detailed architecture,
+hosting, and Python-assisted research/extraction planning before implementation.
 
 ## Development
 
