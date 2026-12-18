@@ -1,48 +1,78 @@
-# MyBuzzWordBingo
-personalised team buzz word bingo, common lexicon imported from your website, current presenter topic, and their role(s)
+# My Buzz Word Bingo
 
-## Implementation plan
+My Buzz Word Bingo is a browser-based bingo card for technical and team
+vocabulary. The current version runs entirely in the browser: it loads a
+versioned list of 500 words and phrases, randomly picks 25 distinct entries,
+and displays them in a responsive 5 × 5 card. Select a square to mark it.
+Completing a row, column, or diagonal announces **BINGO** with a flashing
+overlay that can be dismissed. The page follows the device's light or dark
+theme and supports keyboard interaction and reduced-motion preferences.
 
-This repository currently contains a plan, not a playable application.
+The X share control prepares a post with a link to the game. The Instagram
+control copies the same post text and opens Instagram so it can be pasted into
+a post. The game itself needs no account, server, or external data source.
 
-### Phase 1: GitHub Pages bingo
+## View the website
 
-1. Build a static, client-side page using HTML, CSS and JavaScript. Publish it
-   with GitHub Pages, using relative asset paths so it works under the
-   repository's `/MyBuzzWordBingo/` path. No server or credentials are needed
-   to play.
-2. Create a versioned static list of 500 distinct technical words or short
-   phrases. Analyse the [GitHub Copilot page](https://github.com/features/copilot),
-   [Copilot Fusion documentation](https://docs.github.com/en/copilot/concepts/models/copilot-fusion),
-   and [Copilot documentation](https://docs.github.com/en/copilot), including
-   recent Copilot entries in the [GitHub Changelog](https://github.blog/changelog/).
-   Record the source URLs and access dates, extract and count candidate terms,
-   normalize case and variants, and review the ranked results for relevance and
-   duplicates. Supplement and document the selection if the sources do not
-   yield 500 suitable terms. Commit the resulting list; do not fetch or analyse
-   the sources in the player's browser.
-3. On page load, randomly select 25 different entries without replacement and
-   display them in a responsive 5 × 5 grid, with no free square. Each square
-   is a button that toggles a green tick overlay without obscuring its text.
-   Expose its selected state to assistive technology and support keyboard use.
-4. After each toggle, check all five rows, five columns and two diagonals. When
-   a new complete line appears, show a sheet-wide **BINGO** overlay, flashing
-   for 10 seconds and then remaining visible until clicked or keyboard-dismissed.
-   Dismissal must not immediately reopen the overlay for the same completed
-   line; completing another line can announce bingo again. Respect reduced-motion
-   preferences while keeping the message visible.
-5. Verify the list has exactly 500 unique usable entries; card generation has
-   25 unique entries; every line direction wins; incomplete lines do not; and
-   toggling, dismissal, the 10-second transition and subsequent wins work.
-   Also check keyboard and mobile use and the deployed GitHub Pages URL.
+GitHub Pages URL: <https://ozbob.github.io/MyBuzzWordBingo/>
 
-### Future phases
+The Pages deployment workflow publishes the site from the `main` branch.
+Changes on a feature branch appear on the website after they are merged and
+the Pages deployment completes.
 
-- **Editable list:** let players paste and edit up to 500 terms, validate and
-  deduplicate them, and require at least 25 distinct entries to generate a card.
-- **Website and role analysis:** accept a website and role, choose a knowledge
-  domain and derive 500 relevant terms. Investigate consent, access restrictions,
-  CORS, privacy and any backend or service needed before designing this feature.
-- **Share by QR code:** encode a URL that shares the current list while letting
-  each recipient generate a fresh random card. Investigate URL/QR size limits
-  for 500 terms and a privacy-conscious storage alternative if needed.
+## Roadmap
+
+### Phase 1: Static GitHub Pages bingo — implemented
+
+- Show a randomly generated 5 × 5 card with no free square, drawn without
+  replacement from the local 500-term list in `words.js`.
+- Let players toggle squares and announce completed rows, columns, and
+  diagonals with a dismissible BINGO overlay.
+- Adapt to system light/dark mode, small screens, keyboard use, and reduced
+  motion.
+- Provide X and Instagram sharing controls.
+- Deploy the static site to GitHub Pages.
+
+### Phase 2: Editable word list — planned
+
+- Let players paste, edit, and validate up to 500 terms.
+- Normalize and deduplicate entries, and require at least 25 distinct terms
+  before generating a card.
+- Use the player's edited list to create a fresh random card.
+
+### Phase 3: Website and role-based terms — planned
+
+- Accept a website and a role or presenter topic as inputs.
+- Identify a relevant knowledge domain and derive a bingo vocabulary for it.
+- Assess consent, site access restrictions, privacy, CORS, and any backend or
+  service needed before implementation.
+
+### Phase 4: Shareable cards — planned
+
+- Create a QR code and URL that share the selected word list.
+- Let each recipient generate their own fresh random card from the shared list.
+- Evaluate URL and QR-code size limits and a privacy-conscious storage option
+  if a list cannot fit in the URL.
+
+## Development
+
+Run the focused card and word-list tests with:
+
+```sh
+node --test test.js
+```
+
+## Word-list provenance
+
+The versioned 500-term vocabulary in `words.js` was curated for technical
+teams using terminology from the following public references, reviewed on
+2026-12-18:
+
+- [GitHub Copilot](https://github.com/features/copilot)
+- [Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)
+- [GitHub Copilot documentation](https://docs.github.com/en/copilot)
+- [GitHub Changelog](https://github.blog/changelog/)
+
+The list was normalized case-insensitively and deduplicated. Broader software
+engineering, delivery, security, and collaboration terms supplement the
+source material so Phase 1 contains exactly 500 distinct playable entries.
