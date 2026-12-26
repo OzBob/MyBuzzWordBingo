@@ -265,3 +265,18 @@ test("page header uses an opaque theme surface", () => {
   const header = css.match(/\.page-header\s*\{([^}]*)\}/s)[1];
   assert.match(header, /background:\s*var\(--surface\)/);
 });
+
+test("title includes an accessible, square Copilot Fusion attribution", () => {
+  const html = fs.readFileSync("./index.html", "utf8");
+  const css = fs.readFileSync("./styles.css", "utf8");
+  const heading = html.match(/<h1>([\s\S]*?)<\/h1>/)[1];
+  assert.match(heading, /My Buzz Word Bingo\s*<a class="fusion-attribution"/);
+  assert.match(heading, /href="https:\/\/docs\.github\.com\/en\/copilot\/concepts\/models\/copilot-fusion"/);
+  assert.match(heading, /title="generated with Copilot fusion"/);
+  assert.match(heading, /aria-label="generated with Copilot fusion"/);
+  assert.match(heading, /<svg viewBox="0 0 16 16" aria-hidden="true">/);
+  const attribution = css.match(/\.fusion-attribution\s*\{([^}]*)\}/s)[1];
+  assert.match(attribution, /width:\s*\.55em/);
+  assert.match(attribution, /height:\s*\.55em/);
+  assert.match(css, /\.fusion-attribution:focus-visible/);
+});
